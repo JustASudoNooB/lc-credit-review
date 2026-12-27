@@ -71,3 +71,7 @@ The raw and processed data are not committed (see `.gitignore`).
 
 Reject inference (only approved loans are observed); the sub-grade uses data not in this file; one benign
 credit cycle; US market; realised return ignores fees, funding cost and time value. See `reports/MODEL_REVIEW.md`.
+
+## Licence
+
+The code is under the [MIT licence](LICENSE). Data and fonts made by others keep their own terms.
