@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LendingClub Credit Review</title>
+<meta name="claude:search" content="A credit model review of 589,249 LendingClub loans, laid out as a loan officer's case file. Judge pairs of borrowers against the lender's grade and three models, score an applicant, move the approval cut-off and see why the 2015 bad rate rose.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>/*STYLE*/</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <filter id="ink" x="-4%" y="-8%" width="108%" height="116%"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="3" seed="7" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -7 4.35" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter>
+  <linearGradient id="wood" x1="0" x2="1"><stop offset="0" stop-color="#4a1f12"/><stop offset=".25" stop-color="#a5542f"/><stop offset=".42" stop-color="#d98a58"/><stop offset=".6" stop-color="#96441f"/><stop offset="1" stop-color="#3a160c"/></linearGradient>
+</defs></svg>
+
+<header class="folder">
+  <nav class="tabs scroll" aria-label="Case file"><a href="#desk" class="on">The desk</a><a href="#sheet">Score sheet</a><a href="#cut">Cut-off</a><a href="#why">What changed</a><a href="#vint">Vintages</a><a href="#verdict">Verdict</a></nav>
+  <div class="open" id="desk">
+    <div class="intro">
+      <p class="label">LendingClub credit review<br>589,249 loans, 2012 to 2015</p>
+      <h1>Which one is the worse bet?</h1>
+      <p>You are the loan officer. Each form is the typical loan of a group of real borrowers who looked alike. Stamp the group you think went bad more often. The lender's grade and three models judge the same two forms.</p>
+    </div>
+    <div class="forms" id="forms"></div>
+    <aside class="card">
+      <h2>Right so far</h2>
+      <table id="tally"></table>
+      <p id="talk" aria-live="polite"></p>
+      <button class="typed" id="next">Next two forms</button>
+    </aside>
+    <div class="pad" aria-hidden="true"><i></i></div>
+    <svg id="tool" viewBox="0 0 120 150" aria-hidden="true"><ellipse cx="60" cy="143" rx="54" ry="6" fill="#000" opacity=".28"/><path d="M60 4c17 0 26 11 24 25-2 12-11 18-12 30-1 10 2 22 8 32H40c6-10 9-22 8-32-1-12-10-18-12-30C34 15 43 4 60 4Z" fill="url(#wood)"/><path d="M48 12c-6 5-7 12-4 19" stroke="#fff" stroke-opacity=".45" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="34" y="90" width="52" height="9" rx="2" fill="#c9a24a"/><path d="M10 99h100l4 30H6Z" fill="url(#wood)"/><rect x="6" y="129" width="108" height="12" rx="2" fill="#a61b1b"/><rect x="26" y="106" width="68" height="17" rx="2" fill="#f7f1df"/><text x="60" y="119" text-anchor="middle" font-family="AN" font-weight="700" font-size="13" fill="#a61b1b">BAD RISK</text></svg>
+  </div>
+</header>
+
+<main>
+<section class="sheet canary" id="sheet">
+  <h2>Score an applicant</h2>
+  <p>This is the scorecard from the project: ten questions, each worth some points. It was fitted on loans from 2012 to 2014 and tested on 2015. Twenty more points means the odds of going bad are halved.</p>
+  <div class="score">
+    <div class="qs" id="qs"></div>
+    <div class="roll"><div class="paper" id="tape" aria-live="off"></div></div>
+    <div class="ans">
+      <p class="big"><b id="pts"></b> points</p>
+      <div class="hund" id="hund" role="img"></div>
+      <p id="odds"></p>
+      <canvas id="hist" role="img" aria-label="How 2015 loans were spread across scores, with the share that went bad"></canvas>
+    </div>
+  </div>
+</section>
+
+<section class="sheet pink" id="cut">
+  <h2>Where would you draw the line?</h2>
+  <p>All 282,787 loans of 2015, sorted from safest to riskiest and filed in 100 drawers of equal size. The red tab on each is the share that went bad. Drag the divider to choose how many you approve.</p>
+  <div class="opts" id="who" role="group" aria-label="Sorted by"></div>
+  <canvas id="draw" role="slider" tabindex="0" aria-label="Share of loans approved" aria-valuemin="30" aria-valuemax="100"></canvas>
+  <div class="nums" id="cutn"></div>
+  <p id="cutt"></p>
+</section>
+
+<section class="sheet gold" id="why">
+  <h2>Why did loans get worse?</h2>
+  <p>In 2013, 12.3% of loans went bad. In 2015 it was 14.9%. Either the lender took riskier grades, or the same grades did worse. Change one at a time.</p>
+  <div class="mixr">
+    <div class="sw2"><p>Which grades were lent to</p><div class="opts" id="mxw" role="group" aria-label="Grade mix"></div><p>How often each grade went bad</p><div class="opts" id="mxr" role="group" aria-label="Bad rate within each grade"></div><p class="big"><b id="mxv"></b> go bad</p><p id="mxt"></p></div>
+    <canvas id="mix" role="img" aria-label="Seven grades, drawn as wide as their share of loans and as tall as their bad rate"></canvas>
+  </div>
+</section>
+
+<section class="sheet graph" id="vint">
+  <h2>Three months in, you know nothing</h2>
+  <p>Each pencil line is one quarter's loans, followed until the last payment was due. Slide the ruler to the month you want to judge them at, and pick a quarter to follow.</p>
+  <canvas id="vc" role="img" aria-label="Share of loans gone bad by months since the loan was made, one line per quarter"></canvas>
+  <div class="rul"><label for="vm">Judge them after</label><input type="range" id="vm" min="1" max="36" value="3"><b id="vml"></b></div>
+  <div class="vtx"><p id="vt"></p><label>Quarter <select id="vq"></select></label></div>
+</section>
+
+<section class="sheet memo" id="verdict">
+  <div class="memoh"><p>To: credit risk committee</p><p>Subject: scorecard and boosted trees, reviewed against the lender's own grade</p><p>Tested on: 282,787 loans from 2015, none of them used in the fitting</p></div>
+  <div class="vd">
+    <div>
+      <h2>Verdict</h2>
+      <p>Neither new model beats the lender's grade alone. Put the scorecard next to the grade and the pair ranks loans better than the grade does, by 0.013 of Gini, with a 95% range of 0.011 to 0.016. The scorecard knows something the grade does not.</p>
+      <canvas id="gi" role="img" aria-label="Gini of each model on 2015 loans with 95% ranges"></canvas>
+      <p class="small">Gini measures ranking. Take one loan that went bad and one that was repaid: the lender's grade points at the right one 68 times in 100, and grade and scorecard together 69 times. A coin gets 50.</p>
+    </div>
+    <div>
+      <div class="stamp huge">Approve as an overlay<span>Not a replacement</span></div>
+      <h3>Conditions</h3>
+      <ol>
+        <li>Recalibrate before using any probability. The scorecard expected 13.0% bad in 2015 and 14.9% arrived.</li>
+        <li>Watch the boosted trees monthly. Their Gini fell from 0.41 on the loans they learned from to 0.34 on 2015.</li>
+        <li>Recheck drift every month: act when an input's stability index passes 0.25. Mortgage accounts already sits at 0.20.</li>
+      </ol>
+      <h3>What this cannot tell you</h3>
+      <ol>
+        <li>How any of this ranks people the lender turned away. They are not in the data.</li>
+        <li>How it behaves in a recession. 2012 to 2015 had none.</li>
+        <li>Anything about Indian borrowers without refitting. The method carries over, the points do not.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <p><code>python run_all.py</code> rebuilds the study from the raw file. <code>python site/make_data.py</code> refreshes this page. Only grouped figures are on this page, never a single borrower's record.</p>
+  <p><a href="https://github.com/JustASudoNooB/lc-credit-review">Code, SQL, tests and the full review on GitHub</a><br>Akhand Raj</p>
+</footer>
+<script>/*SCRIPT*/</script>
+</body>
+</html>
